@@ -309,6 +309,20 @@ Optional argument ARG the number of steps to undo."
           (setq undo-fu--checkpoint-is-blocking nil)))))
   (setq this-command 'undo-fu-only-undo))
 
+;; Evil Mode
+;;
+;; Don't let these commands repeat.
+(let
+  (
+    (evil-setup-fn
+      (lambda ()
+        (evil-declare-not-repeat 'undo-fu-only-undo)
+        (evil-declare-not-repeat 'undo-fu-only-redo)
+        (evil-declare-not-repeat 'undo-fu-only-redo-all))))
+  (if (featurep 'evil)
+    (funcall evil-setup-fn)
+    (with-eval-after-load 'evil (funcall evil-setup-fn))))
+
 (provide 'undo-fu)
 
 ;;; undo-fu.el ends here
