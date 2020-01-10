@@ -321,7 +321,7 @@ Optional argument ARG the number of steps to undo."
         (evil-declare-not-repeat 'undo-fu-only-redo-all))))
   (if (featurep 'evil)
     (funcall evil-setup-fn)
-    (with-eval-after-load 'evil (funcall evil-setup-fn))))
+    (eval-after-load 'evil `(funcall ,evil-setup-fn))))
 
 (provide 'undo-fu)
 
